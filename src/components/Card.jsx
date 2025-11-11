@@ -3,7 +3,23 @@ import { Toggle } from 'rsuite';
 import 'rsuite/Toggle/styles/index.css';
 import { Button } from './Button'
 
-export const Card = ({data}) => {
+export const Card = ({data, extensions, setExtensions}) => {
+
+  const onToggle = () => {
+    const currentExtension = extensions.filter(item => item.name === data.name)[0]
+
+    const updateExtension = {...currentExtension, isActive: !currentExtension.isActive}
+
+    const newExtension = extensions.map(item => {
+      if(item.name === data.name) {
+        item = updateExtension
+      }
+      return item
+    })
+
+    setExtensions(newExtension)
+  }
+
   return (
     <div className="bg-Neutral-0 rounded-lg p-4 shadow-sm dark:bg-Neutral-800 dark:border dark:border-b-Neutral-0">
       <div className="flex gap-4 items-start mb-10">
@@ -15,7 +31,7 @@ export const Card = ({data}) => {
       </div>
       <div className="flex justify-between items-center">
         <Button textSmall>Remove</Button>
-        <Toggle checked={data.isActive} color="red" />
+        <Toggle onClick={onToggle} checked={data.isActive} color="red" />
       </div>
  
     </div>

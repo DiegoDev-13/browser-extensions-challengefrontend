@@ -20,6 +20,11 @@ export const Card = ({data, extensions, setExtensions}) => {
     setExtensions(newExtension)
   }
 
+  const removeExtension = () => {
+    const updateExtension = extensions.filter(item => item.name !== data.name)
+    setExtensions(updateExtension)
+  }
+
   return (
     <div className="bg-Neutral-0 rounded-lg p-4 shadow-sm dark:bg-Neutral-800 dark:border dark:border-b-Neutral-0">
       <div className="flex gap-4 items-start mb-10">
@@ -30,7 +35,7 @@ export const Card = ({data, extensions, setExtensions}) => {
         </div>
       </div>
       <div className="flex justify-between items-center">
-        <Button textSmall>Remove</Button>
+        <Button handleClick={removeExtension} textSmall>Remove</Button>
         <Toggle onClick={onToggle} checked={data.isActive} color="red" />
       </div>
  

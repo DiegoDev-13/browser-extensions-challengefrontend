@@ -10,7 +10,7 @@ export const CardContainer = ({filter}) => {
 
   if(filter === 'Active') {
     filterExtensions = extensions.filter(item => item.isActive)
-  } else if(filter === 'Invactive') {
+  } else if(filter === 'Inactive') {
     filterExtensions = extensions.filter(item => !item.isActive)
   }else if(filter === 'All') {
     filterExtensions = extensions
